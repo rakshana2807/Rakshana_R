@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #080610;
+    --bg-secondary: #100B1B;
+    --primary-purple: #A855F7;
+    --neon-violet: #BF5AFF;
+    --electric-lavender: #D8B4FE;
+    --accent-blue: #8B9CFF;
+    --text-main: #FFFFFF;
+    --text-secondary: #B8AEC7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #080610;
+    color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #080610;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+
+  /* Sleek midnight purple scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080610;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #24163E;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #BF5AFF;
+  }
+}
+
+/* =========================================================
+   ANIMATED NEON GLOWING CARDS & SURFACES
+   ========================================================= */
+
+/* Animated sweeping neon border and soft pulsing aura */
+.neon-animated-card {
+  position: relative;
+  background: rgba(16, 11, 27, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 16px rgba(191, 90, 255, 0.16), 0 4px 20px rgba(8, 6, 16, 0.5);
+  border: 1px solid rgba(191, 90, 255, 0.2);
+}
+
+/* Animated continuous neon sweep around card perimeter */
+.neon-animated-card::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(191, 90, 255, 0.65),
+    rgba(168, 85, 247, 0.2),
+    rgba(216, 180, 254, 0.9),
+    rgba(139, 156, 255, 0.3),
+    rgba(191, 90, 255, 0.65)
+  );
+  background-size: 300% 300%;
+  animation: neonBorderFlow 5.5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* Enhanced neon glow illumination on hover */
+.neon-animated-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(191, 90, 255, 0.65);
+  box-shadow: 0 0 35px rgba(191, 90, 255, 0.45), 0 0 14px rgba(216, 180, 254, 0.35), inset 0 0 20px rgba(191, 90, 255, 0.14);
+}
+
+.neon-animated-card:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(191, 90, 255, 0.8));
+  animation: neonBorderFlow 3s linear infinite;
+}
+
+@keyframes neonBorderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Butterfly card utility fallback */
+.butterfly-card {
+  background: rgba(16, 11, 27, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(191, 90, 255, 0.2);
+  box-shadow: 0 0 18px rgba(191, 90, 255, 0.16);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.butterfly-card:hover {
+  background: rgba(22, 15, 37, 0.88);
+  border-color: rgba(191, 90, 255, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(191, 90, 255, 0.35), 0 0 22px rgba(191, 90, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 18px rgba(191, 90, 255, 0.6), 0 0 32px rgba(168, 85, 247, 0.35);
+}
+
+.neon-glow-btn {
+  box-shadow: 0 0 22px rgba(191, 90, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.neon-glow-btn:hover {
+  box-shadow: 0 0 35px rgba(191, 90, 255, 0.75), 0 0 15px rgba(216, 180, 254, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
