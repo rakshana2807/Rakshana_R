@@ -62,20 +62,34 @@ export interface EducationItem {
   highlights?: string[];
 }
 
+export interface CourseItem {
+  name: string;
+  issuer: string;
+  duration: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
+}
+
 export const PORTFOLIO_DATA = {
   personal: {
     name: "RAKSHANA R.",
     shortName: "Rakshana",
     initials: "RR",
+    avatarUrl: "/rakshana.png",
+    dob: "28-12-2007",
+    gender: "Female",
     titles: [
+      "IT - STUDENT",
       "UI/UX DESIGNER",
-      "FRONTEND DEVELOPER",
-      "CREATIVE BUILDER"
+      "FRONTEND DEVELOPER"
     ],
     headline: "I DESIGN THE VISION.\nI CODE THE EXPERIENCE.",
     supportingSubheadline: "I transform creative ideas into immersive digital experiences.",
     introParagraph:
-      "I'm Rakshana R., a B.Tech Information Technology student passionate about crafting visually stunning, interactive, and user-centered digital products. I combine thoughtful design with modern frontend technologies to create experiences that are not just functional, but memorable.",
+      "I'm Rakshana R., an Information Technology student at Bannari Amman Institute of Technology passionate about crafting visually stunning, interactive, and user-centered digital products. I combine thoughtful design with modern frontend technologies to create experiences that are not just functional, but memorable.",
     statusBadge: "Available for Internships & Projects",
     location: "Coimbatore, Tamil Nadu, India",
     email: "rakshanarajagopal93@gmail.com",
@@ -85,7 +99,18 @@ export const PORTFOLIO_DATA = {
       linkedin: "https://linkedin.com/in/rakshana-rajagopal",
       github: "https://github.com/rakshana2807",
       leetcode: "https://leetcode.com/u/RAKSHANA_RAJAGOPAL/"
-    }
+    },
+    languages: [
+      { name: "Tamil", level: "Native language" },
+      { name: "English", level: "Conversational" },
+      { name: "German", level: "Beginner-level" }
+    ] as LanguageItem[],
+    courses: [
+      { name: "Joy of Computing using Python", issuer: "NPTEL", duration: "09/2026 – Present" },
+      { name: "User Interface Design", issuer: "NPTEL", duration: "01/2026 – 02/2026" },
+      { name: "Git & GitHub – Master Version Control", issuer: "Scholarhat", duration: "Completed" }
+    ] as CourseItem[],
+    interests: ["Web Development", "UI/UX Design"]
   },
 
   about: {
@@ -98,9 +123,9 @@ export const PORTFOLIO_DATA = {
       "My goal is to create digital products that combine innovation, usability, and impactful visual design."
     ],
     metrics: [
-      { label: "Featured Projects", value: "06", detail: "Interactive & Systems" },
-      { label: "Credentials & Badges", value: "09", detail: "NPTEL Silver & Industry" },
-      { label: "Academic Journey", value: "B.Tech IT", detail: "BIT Sathyamangalam" },
+      { label: "Featured Projects", value: "07", detail: "Interactive & Systems" },
+      { label: "Credentials & Badges", value: "09+", detail: "NPTEL Silver & Industry" },
+      { label: "Academic Journey", value: "B.Tech IT", detail: "Bannari Amman Inst." },
       { label: "Design Principle", value: "User-Centered", detail: "Aesthetic + Performance" }
     ]
   },
@@ -177,11 +202,12 @@ export const PORTFOLIO_DATA = {
       id: "royalcafe-connect",
       number: "01",
       title: "ROYALCAFE CONNECT",
-      fullTitle: "RoyalCafe Connect — Modern Café Wi-Fi Portal",
+      fullTitle: "RoyalCafe Connect — Smart Café Management Platform & Wi-Fi Portal",
       category: "Web Development / UI Design",
       description:
-        "RoyalCafe Connect is a modern café Wi-Fi portal experience designed to provide users with a visually appealing and seamless digital interaction. The project focuses on elegant interface design, intuitive navigation, and a refined user experience.",
+        "RoyalCafe Connect is a smart café management platform and Wi-Fi portal experience designed to provide users with a visually appealing and seamless digital interaction. The project focuses on elegant interface design, intuitive navigation, and a refined user experience.",
       highlights: [
+        "Smart café management platform",
         "Modern café-inspired UI",
         "User-friendly Wi-Fi portal experience",
         "Responsive interface design",
@@ -194,18 +220,78 @@ export const PORTFOLIO_DATA = {
       accentBorder: "border-amber-500/30"
     },
     {
-      id: "workhub",
+      id: "crowdsight",
       number: "02",
+      title: "CROWDSIGHT",
+      fullTitle: "CrowdSight — Real-Time Crowd Monitoring & Visualization",
+      category: "Computer Vision / Real-Time Analytics",
+      description:
+        "CrowdSight is a real-time crowd monitoring and visualization platform designed for intelligent spatial safety and crowd density analytics. It combines computer vision feeds with real-time heatmaps to deliver high-precision spatial awareness.",
+      highlights: [
+        "Real-time crowd monitoring",
+        "Spatial density visualization",
+        "Computer vision analytics",
+        "Intuitive safety dashboard",
+        "Automated high-density alerts"
+      ],
+      role: "UI/UX Design and Frontend Development",
+      themeColor: "#8b5cf6",
+      accentGradient: "from-purple-600 via-indigo-600 to-cyan-400",
+      accentBorder: "border-purple-500/30"
+    },
+    {
+      id: "mindtwin-ai",
+      number: "03",
+      title: "MINDTWIN AI",
+      fullTitle: "MindTwin AI — AI-Powered Mood & Voice Check-In Assistant",
+      category: "Artificial Intelligence / Mental Wellness",
+      description:
+        "MindTwin AI is an AI-powered mental wellness application designed to provide personalized emotional wellbeing support through a digital twin experience. The application focuses on voice check-ins, mood tracking, and an intelligent companion.",
+      highlights: [
+        "AI-powered mood & voice check-in assistant",
+        "Personalized digital twin experience",
+        "AI-powered emotional intelligence",
+        "Mood check-ins and wellness tracking",
+        "Adaptive wellness recommendations"
+      ],
+      role: "UI/UX Design and Application Development",
+      isOngoing: true,
+      themeColor: "#a855f7",
+      accentGradient: "from-purple-600 via-indigo-500 to-teal-400",
+      accentBorder: "border-purple-500/30"
+    },
+    {
+      id: "vision-hack",
+      number: "04",
+      title: "VISION HACK",
+      fullTitle: "Vision Hack — AI-Powered Real-Time Object Detection",
+      category: "AI / Computer Vision",
+      description:
+        "Vision Hack is an object detection project focused on identifying and detecting objects from visual inputs in real-time using computer vision techniques. The project explores the application of artificial intelligence in visual recognition.",
+      highlights: [
+        "AI-powered real-time object detection",
+        "Visual object recognition",
+        "Computer vision pipelines",
+        "High-performance detection models"
+      ],
+      role: "AI / Project Development",
+      themeColor: "#06b6d4",
+      accentGradient: "from-cyan-500 via-sky-600 to-blue-700",
+      accentBorder: "border-cyan-500/30"
+    },
+    {
+      id: "workhub",
+      number: "05",
       title: "WORKHUB",
-      fullTitle: "WorkHub — Co-working Space Booking and Desk Management System",
+      fullTitle: "WorkHub — Collaborative Workspace & Productivity Platform",
       category: "Web Application / Booking System",
       description:
-        "WorkHub is a co-working space booking and desk management system designed to simplify workspace reservations and desk allocation. The platform focuses on making workspace management more organized through an intuitive digital experience.",
+        "WorkHub is a collaborative workspace and productivity platform featuring co-working space booking and desk management. The platform simplifies reservations and desk allocation through an intuitive digital dashboard.",
       highlights: [
+        "Collaborative workspace & productivity platform",
         "Workspace booking interface",
         "Desk management system",
         "Desk availability visualization",
-        "Organized booking experience",
         "User-friendly dashboard"
       ],
       role: "UI/UX Design and Web Development",
@@ -215,7 +301,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "mixora",
-      number: "03",
+      number: "06",
       title: "MIXORA",
       fullTitle: "MIXORA — Interactive Bubble Tea Customization Platform",
       category: "Interactive Web Experience",
@@ -235,48 +321,8 @@ export const PORTFOLIO_DATA = {
       accentBorder: "border-pink-500/30"
     },
     {
-      id: "mindtwin-ai",
-      number: "04",
-      title: "MINDTWIN AI",
-      fullTitle: "MindTwin AI — Digital Twin Mental Wellness Application",
-      category: "Artificial Intelligence / Mental Wellness",
-      description:
-        "MindTwin AI is an AI-powered mental wellness application designed to provide personalized emotional wellbeing support through a digital twin experience. The application focuses on mood tracking, personalized wellness recommendations, and an intelligent AI companion.",
-      highlights: [
-        "Personalized digital twin experience",
-        "AI-powered emotional intelligence",
-        "Mood check-ins and wellness tracking",
-        "AI companion",
-        "Adaptive wellness recommendations",
-        "Personal wellness history"
-      ],
-      role: "UI/UX Design and Application Development",
-      isOngoing: true,
-      themeColor: "#8b5cf6",
-      accentGradient: "from-purple-600 via-indigo-500 to-teal-400",
-      accentBorder: "border-purple-500/30"
-    },
-    {
-      id: "vision-hack",
-      number: "05",
-      title: "VISION HACK",
-      fullTitle: "Vision Hack — Object Detection",
-      category: "AI / Computer Vision",
-      description:
-        "Vision Hack is an object detection project focused on identifying and detecting objects from visual inputs using computer vision techniques. The project explores the application of artificial intelligence in visual recognition and object detection.",
-      highlights: [
-        "AI-based object detection",
-        "Visual object recognition",
-        "Computer vision application"
-      ],
-      role: "AI / Project Development",
-      themeColor: "#06b6d4",
-      accentGradient: "from-cyan-500 via-sky-600 to-blue-700",
-      accentBorder: "border-cyan-500/30"
-    },
-    {
       id: "study-mate-ai",
-      number: "06",
+      number: "07",
       title: "STUDY MATE AI",
       fullTitle: "Study Mate AI — Student Productivity & Learning Companion",
       category: "UI/UX Design / AI Education",

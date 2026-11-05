@@ -93,101 +93,152 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Minimal Document Sheet */}
-        <div className="space-y-6 text-[#A4A4B0] text-xs sm:text-sm font-light">
+        <div className="space-y-6 text-[#B8AEC7] text-xs sm:text-sm font-light">
           
-          {/* Identity */}
-          <div className="pb-5 border-b border-white/[0.06] flex flex-col sm:flex-row justify-between sm:items-end gap-3">
-            <div>
-              <h1 className="font-display text-2xl font-bold text-[#F5F5F7]">
-                {PORTFOLIO_DATA.personal.name}
-              </h1>
-              <p className="font-mono text-xs text-[#9B6DFF] mt-0.5">
-                UI/UX Designer &bull; Frontend Developer
-              </p>
+          {/* Identity with Photo */}
+          <div className="pb-5 border-b border-purple-900/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl overflow-hidden p-[2px] bg-gradient-to-tr from-[#BF5AFF] via-[#A855F7] to-[#8B9CFF] shadow-[0_0_20px_rgba(191,90,255,0.4)]">
+                <img
+                  src={PORTFOLIO_DATA.personal.avatarUrl}
+                  alt={PORTFOLIO_DATA.personal.name}
+                  className="w-full h-full object-cover rounded-[14px]"
+                />
+              </div>
+              <div>
+                <h1 className="font-display text-2xl font-bold text-[#FFFFFF]">
+                  {PORTFOLIO_DATA.personal.name}
+                </h1>
+                <p className="font-mono text-xs text-[#BF5AFF] mt-0.5">
+                  IT - Student &bull; UI/UX Designer &bull; Frontend Developer
+                </p>
+                <p className="text-xs text-[#B8AEC7] mt-0.5">
+                  DOB: {PORTFOLIO_DATA.personal.dob} &bull; {PORTFOLIO_DATA.personal.gender}
+                </p>
+              </div>
             </div>
-            <div className="space-y-0.5 text-xs font-mono text-[#A4A4B0]">
-              <div className="flex items-center gap-1.5">
-                <Mail size={11} className="text-[#56BFFF]" />
-                <span>{PORTFOLIO_DATA.personal.email}</span>
+
+            <div className="space-y-1 text-xs font-mono text-[#B8AEC7] sm:text-right">
+              <div className="flex items-center sm:justify-end gap-1.5">
+                <Mail size={12} className="text-[#BF5AFF]" />
+                <a href={`mailto:${PORTFOLIO_DATA.personal.email}`} className="hover:text-white transition-colors">
+                  {PORTFOLIO_DATA.personal.email}
+                </a>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Phone size={11} className="text-[#56BFFF]" />
-                <span>{PORTFOLIO_DATA.personal.phone}</span>
+              <div className="flex items-center sm:justify-end gap-1.5">
+                <Phone size={12} className="text-[#BF5AFF]" />
+                <a href={`tel:${PORTFOLIO_DATA.personal.phone}`} className="hover:text-white transition-colors">
+                  {PORTFOLIO_DATA.personal.phone}
+                </a>
               </div>
-              <div className="flex items-center gap-1.5">
-                <MapPin size={11} className="text-[#56BFFF]" />
+              <div className="flex items-center sm:justify-end gap-1.5">
+                <MapPin size={12} className="text-[#BF5AFF]" />
                 <span>{PORTFOLIO_DATA.personal.location}</span>
               </div>
             </div>
           </div>
 
-          {/* Summary */}
-          <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#F5F5F7] font-semibold mb-1.5">
-              Summary
-            </h2>
-            <p className="leading-relaxed">
-              {PORTFOLIO_DATA.personal.introParagraph}
-            </p>
-          </div>
-
           {/* Education */}
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#F5F5F7] font-semibold mb-1.5">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF] font-semibold mb-2">
               Education
             </h2>
             {PORTFOLIO_DATA.education.map((edu, i) => (
-              <div key={i} className="mb-2">
-                <div className="flex justify-between font-medium text-[#F5F5F7]">
+              <div key={i} className="mb-2 p-3 rounded-xl bg-white/[0.02] border border-purple-900/20">
+                <div className="flex justify-between font-medium text-[#FFFFFF]">
                   <span>{edu.degree}</span>
-                  <span className="font-mono text-xs text-[#A4A4B0]">{edu.duration}</span>
+                  <span className="font-mono text-xs text-[#BF5AFF]">{edu.duration}</span>
                 </div>
-                <div className="text-xs text-[#56BFFF]">{edu.institution} &bull; {edu.location}</div>
-                <p className="mt-1 leading-relaxed">{edu.description}</p>
+                <div className="text-xs text-[#D8B4FE] mt-0.5">{edu.institution} &bull; {edu.location}</div>
+                <p className="mt-1 leading-relaxed text-[#B8AEC7]">{edu.description}</p>
               </div>
             ))}
           </div>
 
-          {/* Experience */}
+          {/* Verified Projects from Resume */}
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#F5F5F7] font-semibold mb-1.5">
-              Experience
+            <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF] font-semibold mb-2">
+              Featured Projects
             </h2>
-            {PORTFOLIO_DATA.experience.map((exp, i) => (
-              <div key={i}>
-                <div className="flex justify-between font-medium text-[#F5F5F7]">
-                  <span>{exp.position}</span>
-                  <span className="font-mono text-xs text-[#A4A4B0]">{exp.duration}</span>
-                </div>
-                <div className="text-xs text-[#56BFFF]">{exp.organization} &bull; {exp.role}</div>
-                <p className="mt-1 leading-relaxed">{exp.description}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2">
-                  {exp.highlights.map((h, hIdx) => (
-                    <div key={hIdx} className="flex items-center gap-1.5">
-                      <CheckCircle2 size={11} className="text-[#9B6DFF] shrink-0" />
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Selected Credentials */}
-          <div>
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#F5F5F7] font-semibold mb-1.5">
-              Certifications &amp; Honours
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-              {PORTFOLIO_DATA.certifications.slice(0, 6).map((c) => (
-                <div key={c.id} className="flex items-center gap-1.5">
-                  <span className="w-1 h-1 rounded-full bg-[#9B6DFF]" />
-                  <span>
-                    <strong className="text-[#F5F5F7]">{c.title}</strong> &ndash; {c.issuer}
-                    {c.score ? ` (${c.score})` : ''}
-                  </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {PORTFOLIO_DATA.projects.slice(0, 5).map((proj) => (
+                <div key={proj.id} className="p-3 rounded-xl bg-white/[0.02] border border-purple-900/20">
+                  <div className="flex justify-between items-start">
+                    <span className="font-display font-semibold text-xs text-[#FFFFFF]">
+                      {proj.fullTitle || proj.title}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#BF5AFF] shrink-0 ml-2">
+                      {proj.number}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[#D8B4FE] mt-0.5">{proj.category}</div>
+                  <p className="mt-1 text-[11px] text-[#B8AEC7] line-clamp-2 leading-relaxed">
+                    {proj.description}
+                  </p>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Courses from Resume */}
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF] font-semibold mb-2">
+              Courses &amp; Certifications
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div className="p-2.5 rounded-xl bg-white/[0.02] border border-purple-900/20">
+                <span className="font-semibold text-[#FFFFFF] block">NPTEL – UI Design</span>
+                <span className="text-[#D8B4FE] text-[11px]">Elite + Silver | 87% Overall | Top 5% Performer</span>
+              </div>
+              {PORTFOLIO_DATA.personal.courses?.map((course, idx) => (
+                <div key={idx} className="p-2.5 rounded-xl bg-white/[0.02] border border-purple-900/20">
+                  <span className="font-semibold text-[#FFFFFF] block">{course.name}</span>
+                  <span className="text-[#D8B4FE] text-[11px]">{course.issuer} &bull; {course.duration}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Languages & Technical Skills */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-purple-900/20">
+            <div>
+              <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF] font-semibold mb-2">
+                Languages
+              </h2>
+              <div className="flex flex-wrap gap-1.5">
+                {PORTFOLIO_DATA.personal.languages?.map((lang, idx) => (
+                  <span
+                    key={idx}
+                    className="text-xs px-2.5 py-1 rounded-lg bg-white/[0.03] border border-purple-900/30 text-[#FFFFFF]"
+                  >
+                    <strong>{lang.name}</strong> <span className="text-[#B8AEC7] text-[11px]">({lang.level})</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF] font-semibold mb-2">
+                Core Skills
+              </h2>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "Python",
+                  "C++",
+                  "DSA",
+                  "UI/UX Design",
+                  "Frontend Development",
+                  "Backend Development",
+                  "Git & GitHub"
+                ].map((skill, idx) => (
+                  <span
+                    key={idx}
+                    className="text-xs px-2 py-0.5 rounded-lg bg-[#BF5AFF]/15 border border-[#BF5AFF]/30 text-[#D8B4FE]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

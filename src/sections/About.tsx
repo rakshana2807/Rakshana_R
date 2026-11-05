@@ -63,40 +63,82 @@ export const About: React.FC = () => {
                 </span>
               </div>
 
-              <div>
-                <h3 className="font-display text-xl font-bold text-[#FFFFFF]">
-                  Rakshana R.
-                </h3>
-                <p className="text-xs font-mono text-[#BF5AFF] mt-1">
-                  UI/UX Designer &bull; Frontend Developer
-                </p>
-                <p className="text-xs text-[#B8AEC7] mt-0.5">
-                  {location}
-                </p>
+              <div className="flex items-center gap-4">
+                <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden p-[2px] bg-gradient-to-tr from-[#BF5AFF] via-[#A855F7] to-[#8B9CFF] shadow-[0_0_25px_rgba(191,90,255,0.45)]">
+                  <img
+                    src={PORTFOLIO_DATA.personal.avatarUrl}
+                    alt={PORTFOLIO_DATA.personal.name}
+                    className="w-full h-full object-cover rounded-[14px]"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#FFFFFF]">
+                    {PORTFOLIO_DATA.personal.name}
+                  </h3>
+                  <p className="text-xs font-mono text-[#BF5AFF] mt-0.5">
+                    IT - Student &bull; UI/UX &bull; Frontend
+                  </p>
+                  <p className="text-xs text-[#B8AEC7] mt-0.5">
+                    {location}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#BF5AFF]/15 text-[#D8B4FE] border border-[#BF5AFF]/25">
+                      DOB: {PORTFOLIO_DATA.personal.dob}
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-2.5 text-xs text-[#B8AEC7] pt-2">
+              <div className="space-y-2 text-xs text-[#B8AEC7] pt-1">
                 <div className="flex justify-between py-1.5 border-b border-purple-900/15">
                   <span>Degree</span>
                   <span className="text-[#FFFFFF] font-medium">B.Tech Information Technology</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-purple-900/15">
                   <span>Institution</span>
-                  <span className="text-[#FFFFFF] font-medium">Bannari Amman Institute of Tech</span>
+                  <span className="text-[#FFFFFF] font-medium text-right">Bannari Amman Institute of Tech</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-purple-900/15">
                   <span>Timeline</span>
-                  <span className="text-[#FFFFFF] font-medium">2025 &ndash; 2029</span>
+                  <span className="text-[#FFFFFF] font-medium">08/2025 &ndash; 07/2029</span>
                 </div>
-                <div className="flex justify-between py-1.5">
+                <div className="flex justify-between py-1.5 border-b border-purple-900/15">
+                  <span>Phone</span>
+                  <a
+                    href={`tel:${PORTFOLIO_DATA.personal.phone}`}
+                    className="text-[#D8B4FE] hover:text-[#BF5AFF] transition-colors"
+                  >
+                    {PORTFOLIO_DATA.personal.phone}
+                  </a>
+                </div>
+                <div className="flex justify-between py-1.5 border-b border-purple-900/15">
                   <span>Contact</span>
                   <a
                     href={`mailto:${email}`}
                     className="text-[#D8B4FE] hover:text-[#BF5AFF] hover:underline flex items-center gap-1 transition-colors"
                   >
-                    <span>Send Email</span>
+                    <span>{email}</span>
                     <ArrowUpRight size={12} />
                   </a>
+                </div>
+              </div>
+
+              {/* Languages from Resume */}
+              <div className="pt-2 border-t border-purple-900/20">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#B8AEC7] mb-2">
+                  Languages
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {PORTFOLIO_DATA.personal.languages?.map((lang, idx) => (
+                    <span
+                      key={idx}
+                      className="text-xs px-2.5 py-1 rounded-lg bg-white/[0.04] border border-purple-900/30 text-[#FFFFFF] flex items-center gap-1.5"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#BF5AFF]" />
+                      <strong>{lang.name}</strong>
+                      <span className="text-[#B8AEC7] text-[11px]">({lang.level})</span>
+                    </span>
+                  ))}
                 </div>
               </div>
 
