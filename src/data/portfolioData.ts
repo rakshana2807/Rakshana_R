@@ -26,9 +26,15 @@ export interface Certification {
   achievements?: string[];
   score?: string;
   assignmentScore?: string;
+  proctoredExamScore?: string;
   badge?: string;
   isTopAchievement?: boolean;
-  category: 'Design' | 'AI & Data' | 'Cloud & Web' | 'Competitive';
+  isLatestFeatured?: boolean;
+  category: 'Design' | 'AI & Data' | 'Cloud & Web' | 'Competitive' | 'Programming';
+  rollNo?: string;
+  totalCandidates?: string;
+  certificateImage?: string;
+  achievementText?: string;
 }
 
 export interface SkillCategory {
@@ -106,8 +112,8 @@ export const PORTFOLIO_DATA = {
       { name: "German", level: "Beginner-level" }
     ] as LanguageItem[],
     courses: [
-      { name: "Joy of Computing using Python", issuer: "NPTEL", duration: "09/2026 – Present" },
-      { name: "User Interface Design", issuer: "NPTEL", duration: "01/2026 – 02/2026" },
+      { name: "The Joy of Computing Using Python", issuer: "NPTEL (IIT Madras)", duration: "Jul–Oct 2026 • 96% Elite 🏆" },
+      { name: "User Interface Design", issuer: "NPTEL (IIT Roorkee)", duration: "01/2026 – 02/2026 • Elite + Silver" },
       { name: "Git & GitHub – Master Version Control", issuer: "Scholarhat", duration: "Completed" }
     ] as CourseItem[],
     interests: ["Web Development", "UI/UX Design"]
@@ -124,7 +130,7 @@ export const PORTFOLIO_DATA = {
     ],
     metrics: [
       { label: "Featured Projects", value: "07", detail: "Interactive & Systems" },
-      { label: "Credentials & Badges", value: "09+", detail: "NPTEL Silver & Industry" },
+      { label: "Credentials & Badges", value: "10+", detail: "NPTEL Elite (96%) & Silver" },
       { label: "Academic Journey", value: "B.Tech IT", detail: "Bannari Amman Inst." },
       { label: "Design Principle", value: "User-Centered", detail: "Aesthetic + Performance" }
     ]
@@ -344,8 +350,34 @@ export const PORTFOLIO_DATA = {
 
   certifications: [
     {
-      id: "nptel-ui",
+      id: "nptel-python",
       number: "01",
+      title: "The Joy of Computing Using Python",
+      issuer: "NPTEL • Indian Institute of Technology Madras",
+      dateOrDuration: "JUL-OCT 2026 (12 week course)",
+      professor: "Prof. Andrew Thangaraj & Prof. Vignesh Muthuvijayan",
+      achievements: [
+        "Elite Certification with 96% Consolidated Score",
+        "Online Assignments: 24.91 / 25",
+        "Proctored Exam: 70.5 / 75",
+        "Top Performer among 29,349 Registered Candidates",
+        "Funded by Ministry of Education (MoE), Govt. of India"
+      ],
+      score: "96% Consolidated (Elite)",
+      assignmentScore: "24.91 / 25",
+      proctoredExamScore: "70.5 / 75",
+      rollNo: "NPTEL26CS136S1272103029",
+      totalCandidates: "29,349 Candidates Registered",
+      badge: "96% Score 🏆",
+      isTopAchievement: true,
+      isLatestFeatured: true,
+      category: "Programming",
+      certificateImage: "/certificates/nptel-python.jpg",
+      achievementText: "I'm delighted to share that I have successfully completed the NPTEL course 'The Joy of Computing Using Python' with an outstanding score of 96%."
+    },
+    {
+      id: "nptel-ui",
+      number: "02",
       title: "NPTEL — UI Design",
       issuer: "IIT Roorkee",
       professor: "Prof. Saptarshi Kolay",
@@ -363,7 +395,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "thiranex-internship-cert",
-      number: "02",
+      number: "03",
       title: "UI/UX Designing Internship",
       issuer: "Thiranex EduTech LLP",
       dateOrDuration: "May–June 2026",
@@ -377,7 +409,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "cisco-html",
-      number: "03",
+      number: "04",
       title: "HTML Essentials",
       issuer: "Cisco Networking Academy, BIT",
       achievements: ["Semantic HTML5", "Web Standards & Structure"],
@@ -385,7 +417,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "ibm-ai-data",
-      number: "04",
+      number: "05",
       title: "AI & Data",
       issuer: "IBM Z Day 2025",
       dateOrDuration: "Issued by IBM on 03 December 2025",
@@ -394,7 +426,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "google-llm",
-      number: "05",
+      number: "06",
       title: "Google LLM",
       issuer: "Google",
       achievements: ["Large Language Models", "Prompt Engineering Foundations"],
@@ -402,7 +434,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "leetcode-navigator",
-      number: "06",
+      number: "07",
       title: "LeetCode — Data Navigator Badge",
       issuer: "LeetCode",
       achievements: ["Algorithmic Problem Solving", "Data Structures Mastery"],
@@ -412,7 +444,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "nasscom-data",
-      number: "07",
+      number: "08",
       title: "Acquiring Data",
       issuer: "IT-ITeS SSC / Nasscom",
       achievements: ["Data Ingestion & Sourcing", "Data Processing Fundamentals"],
@@ -420,7 +452,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "git-github",
-      number: "08",
+      number: "09",
       title: "Git & GitHub",
       issuer: "Version Control Systems",
       achievements: ["Branching & Collaborative Workflows", "Open Source Collaboration"],
@@ -428,7 +460,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "aws-cloud",
-      number: "09",
+      number: "10",
       title: "AWS Educate — Introduction to Cloud 101 Training",
       issuer: "Amazon Web Services (AWS)",
       achievements: ["Cloud Computing Fundamentals", "AWS Architecture Overview"],
@@ -438,12 +470,12 @@ export const PORTFOLIO_DATA = {
 
   keyAchievements: [
     {
-      title: "NPTEL UI Design Elite + Silver",
-      detail: "Conducted by IIT Roorkee (87% Overall, 93% Assignment Score)"
+      title: "NPTEL The Joy of Computing Using Python — 96% (Elite 🏆)",
+      detail: "Conducted by IIT Madras (96% Consolidated Score out of 29,349 registered candidates)"
     },
     {
-      title: "Top 5% Performer",
-      detail: "Among thousands of nationwide participants in NPTEL UI Design"
+      title: "NPTEL UI Design Elite + Silver",
+      detail: "Conducted by IIT Roorkee (87% Overall, 93% Assignment Score)"
     },
     {
       title: "LeetCode Data Navigator Badge",
