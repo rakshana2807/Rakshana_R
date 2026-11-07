@@ -453,31 +453,68 @@ export const PORTFOLIO_DATA = {
       certificateImage: "/certificates/ibm-ai-data.png"
     },
     {
+      id: "google-llm",
+      number: "06",
+      title: "Introduction to Large Language Models",
+      issuer: "Google Cloud",
+      achievements: [
+        "Large Language Models & GenAI Foundations",
+        "Prompt Engineering Foundations & Architecture",
+        "Google Cloud Completion Badge Earned"
+      ],
+      badge: "Google Cloud Badge",
+      category: "AI & Data",
+      certificateImage: "/certificates/google-llm.png"
+    },
+    {
       id: "leetcode-navigator",
       number: "07",
       title: "LeetCode — Data Navigator Badge",
       issuer: "LeetCode",
-      achievements: ["Algorithmic Problem Solving", "Data Structures Mastery"],
-      badge: "Data Navigator Badge",
+      achievements: [
+        "Mastering Data Query & Advanced Manipulation",
+        "Navigating Tables & Relational Schema Logic",
+        "Algorithmic Data Retrieval & Precision Insights"
+      ],
+      badge: "Data Navigator 🏆",
       isTopAchievement: true,
-      category: "Competitive"
+      category: "Competitive",
+      certificateImage: "/certificates/leetcode-navigator.png"
     },
     {
       id: "nasscom-data",
       number: "08",
       title: "Acquiring Data",
-      issuer: "IT-ITeS SSC / Nasscom",
-      achievements: ["Data Ingestion & Sourcing", "Data Processing Fundamentals"],
-      category: "AI & Data"
+      issuer: "FutureSkills Prime & NASSCOM IT-ITeS SSC",
+      dateOrDuration: "Issued on 19 Mar 2026",
+      professor: "Dr. Abhilasha Gaur, CEO, IT-ITeS SSC NASSCOM",
+      achievements: [
+        "Data Ingestion & Sourcing Standards",
+        "Competency Standards by IT-ITeS Sector Skills Council",
+        "Collaboration with Industry & Ministry of Electronics and IT (MeitY)"
+      ],
+      badge: "NASSCOM Certified",
+      category: "AI & Data",
+      certificateImage: "/certificates/nasscom-data.jpg"
     },
     {
       id: "git-github",
       number: "09",
-      title: "Git & GitHub",
-      issuer: "Version Control Systems",
-      achievements: ["Branching & Collaborative Workflows", "Open Source Collaboration"],
-      category: "Cloud & Web"
-    }
+      title: "Git & GitHub Course — Master Version Control",
+      issuer: "ScholarHat",
+      dateOrDuration: "Issued on 13 Jan 2026",
+      professor: "Shailendra Chauhan (Founder & CEO, ScholarHat)",
+      achievements: [
+        "Branching Strategies & Collaborative Workflows",
+        "Version Control Systems & Git CLI Mastery",
+        "Verified Certificate ID: 3NWQ130126"
+      ],
+      rollNo: "3NWQ130126",
+      verificationUrl: "https://www.scholarhat.com/certificate/verify",
+      badge: "ScholarHat Certified",
+      category: "Cloud & Web",
+      certificateImage: "/certificates/git-github.png"
+    },
   ] as Certification[],
 
   keyAchievements: [
