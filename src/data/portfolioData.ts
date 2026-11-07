@@ -35,6 +35,7 @@ export interface Certification {
   totalCandidates?: string;
   certificateImage?: string;
   achievementText?: string;
+  verificationUrl?: string;
 }
 
 export interface SkillCategory {
@@ -378,59 +379,78 @@ export const PORTFOLIO_DATA = {
     {
       id: "nptel-ui",
       number: "02",
-      title: "NPTEL — UI Design",
-      issuer: "IIT Roorkee",
-      professor: "Prof. Saptarshi Kolay",
+      title: "NPTEL — User Interface Design",
+      issuer: "Indian Institute of Technology Roorkee",
+      dateOrDuration: "Jan-Feb 2026 (4 week course)",
+      professor: "Prof. Kaushik Ghosh & Prof. Ranjana Pathania",
       achievements: [
-        "Elite + Silver Certification",
-        "Top 5% Performer",
-        "87% Overall Score",
-        "93% Assignment Score"
+        "Elite Certification with 87% Consolidated Score",
+        "Awarded Topper 5% Performer Distinction",
+        "Online Assignments: 23.25 / 25",
+        "Proctored Exam: 64.13 / 75",
+        "Total 628 Certified Candidates",
+        "Funded by Ministry of Education (MoE), Govt. of India"
       ],
-      score: "87% Overall (Elite + Silver)",
-      assignmentScore: "93%",
-      badge: "Top 5% Performer",
+      score: "87% Consolidated (Elite)",
+      assignmentScore: "23.25 / 25",
+      proctoredExamScore: "64.13 / 75",
+      rollNo: "NPTEL26AR15S653707235",
+      totalCandidates: "628 Candidates Certified",
+      badge: "Top 5% Topper 🏆",
       isTopAchievement: true,
-      category: "Design"
+      category: "Design",
+      certificateImage: "/certificates/nptel-ui.jpg"
     },
     {
       id: "thiranex-internship-cert",
       number: "03",
       title: "UI/UX Designing Internship",
       issuer: "Thiranex EduTech LLP",
-      dateOrDuration: "May–June 2026",
+      dateOrDuration: "04 May 2026 – 03 Jun 2026",
+      professor: "Hariharan M, Founder & CEO",
       achievements: [
-        "Hands-on UI/UX Design Exposure",
-        "User-Centered Design Methodology",
-        "Design Workflows & Usability"
+        "Practical Hands-on UI/UX Design Exposure",
+        "User-Centered Design Methodology & Usability",
+        "Verified Certificate ID: THX-MAY226-3546",
+        "MSME Registration: UDYAM-TN-02-0512885"
       ],
+      rollNo: "THX-MAY226-3546",
+      badge: "Verified Internship",
       isTopAchievement: true,
-      category: "Design"
+      category: "Design",
+      certificateImage: "/certificates/thiranex-internship.png"
     },
     {
       id: "cisco-html",
       number: "04",
       title: "HTML Essentials",
       issuer: "Cisco Networking Academy, BIT",
-      achievements: ["Semantic HTML5", "Web Standards & Structure"],
-      category: "Cloud & Web"
+      dateOrDuration: "Completed on 14 Feb 2026",
+      professor: "Prabhu P S, Instructor, BIT",
+      achievements: [
+        "Semantic HTML5 & Web Standards Structure",
+        "Cisco Networking Academy Program",
+        "JS Institute Open Education & Development Group"
+      ],
+      badge: "Cisco Certified",
+      category: "Cloud & Web",
+      certificateImage: "/certificates/cisco-html.jpg"
     },
     {
       id: "ibm-ai-data",
       number: "05",
-      title: "AI & Data",
-      issuer: "IBM Z Day 2025",
-      dateOrDuration: "Issued by IBM on 03 December 2025",
-      achievements: ["Enterprise AI Architecture", "Data Workflows"],
-      category: "AI & Data"
-    },
-    {
-      id: "google-llm",
-      number: "06",
-      title: "Google LLM",
-      issuer: "Google",
-      achievements: ["Large Language Models", "Prompt Engineering Foundations"],
-      category: "AI & Data"
+      title: "IBM Z Day 2025 — AI & Data",
+      issuer: "IBM",
+      dateOrDuration: "Issued on 03 Dec 2025",
+      achievements: [
+        "Enterprise AI Architecture & Open Infrastructure",
+        "Data Workflows & Cloud System Pipelines",
+        "Digital Credential Authenticated on Credly"
+      ],
+      verificationUrl: "https://www.credly.com/go/VrHCDVoe",
+      badge: "Credly Verified",
+      category: "AI & Data",
+      certificateImage: "/certificates/ibm-ai-data.png"
     },
     {
       id: "leetcode-navigator",
@@ -456,14 +476,6 @@ export const PORTFOLIO_DATA = {
       title: "Git & GitHub",
       issuer: "Version Control Systems",
       achievements: ["Branching & Collaborative Workflows", "Open Source Collaboration"],
-      category: "Cloud & Web"
-    },
-    {
-      id: "aws-cloud",
-      number: "10",
-      title: "AWS Educate — Introduction to Cloud 101 Training",
-      issuer: "Amazon Web Services (AWS)",
-      achievements: ["Cloud Computing Fundamentals", "AWS Architecture Overview"],
       category: "Cloud & Web"
     }
   ] as Certification[],

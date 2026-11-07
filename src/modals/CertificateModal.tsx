@@ -88,22 +88,35 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
             <img
               src={cert.certificateImage}
               alt={`${cert.title} Certificate`}
-              className="w-full h-auto object-cover max-h-[380px] rounded-2xl"
+              className="w-full h-auto object-cover max-h-[420px] rounded-2xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
               <span className="text-xs font-mono text-white flex items-center gap-1.5">
                 <Award size={14} className="text-[#BF5AFF]" />
-                Official NPTEL Certificate
+                Official Credential Proof
               </span>
-              <a
-                href={cert.certificateImage}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#BF5AFF] hover:bg-[#A855F7] text-white flex items-center gap-1.5 shadow-[0_0_15px_rgba(191,90,255,0.5)] transition-colors"
-              >
-                <span>Open Full Size</span>
-                <ExternalLink size={12} />
-              </a>
+              <div className="flex items-center gap-2">
+                {cert.verificationUrl && (
+                  <a
+                    href={cert.verificationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-mono px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center gap-1.5 transition-colors border border-white/20"
+                  >
+                    <span>Verify Link</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+                <a
+                  href={cert.certificateImage}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#BF5AFF] hover:bg-[#A855F7] text-white flex items-center gap-1.5 shadow-[0_0_15px_rgba(191,90,255,0.5)] transition-colors"
+                >
+                  <span>Open Full Size</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
             </div>
           </div>
         )}

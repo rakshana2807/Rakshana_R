@@ -312,6 +312,23 @@ export const Certifications: React.FC = () => {
                         {cert.professor}
                       </p>
                     )}
+
+                    {/* Certificate Thumbnail Preview if available */}
+                    {cert.certificateImage && (
+                      <div className="my-3.5 rounded-xl overflow-hidden aspect-[16/10] bg-black/50 border border-[#BF5AFF]/25 relative group-hover:border-[#BF5AFF]/60 transition-all shadow-[0_0_15px_rgba(191,90,255,0.12)]">
+                        <img
+                          src={cert.certificateImage}
+                          alt={cert.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                        <span className="absolute bottom-2 left-2 text-[10px] font-mono text-white/95 bg-black/75 px-2 py-0.5 rounded-md backdrop-blur-md border border-white/10 flex items-center gap-1 shadow-sm">
+                          <Award size={11} className="text-[#BF5AFF]" />
+                          Verified Certificate
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="pt-5 mt-5 border-t border-purple-900/20 flex items-center justify-between text-xs">
