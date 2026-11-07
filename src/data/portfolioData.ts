@@ -130,7 +130,7 @@ export const PORTFOLIO_DATA = {
       "My goal is to create digital products that combine innovation, usability, and impactful visual design."
     ],
     metrics: [
-      { label: "Featured Projects", value: "07", detail: "Interactive & Systems" },
+      { label: "Featured Projects", value: "06", detail: "Interactive & Systems" },
       { label: "Credentials & Badges", value: "10+", detail: "NPTEL Elite (96%) & Silver" },
       { label: "Academic Journey", value: "B.Tech IT", detail: "Bannari Amman Inst." },
       { label: "Design Principle", value: "User-Centered", detail: "Aesthetic + Performance" }
@@ -227,28 +227,49 @@ export const PORTFOLIO_DATA = {
       accentBorder: "border-amber-500/30"
     },
     {
-      id: "crowdsight",
+      id: "workhub",
       number: "02",
-      title: "CROWDSIGHT",
-      fullTitle: "CrowdSight — Real-Time Crowd Monitoring & Visualization",
-      category: "Computer Vision / Real-Time Analytics",
+      title: "WORKHUB",
+      fullTitle: "WorkHub — Collaborative Workspace & Productivity Platform",
+      category: "Web Application / Booking System",
       description:
-        "CrowdSight is a real-time crowd monitoring and visualization platform designed for intelligent spatial safety and crowd density analytics. It combines computer vision feeds with real-time heatmaps to deliver high-precision spatial awareness.",
+        "WorkHub is a collaborative workspace and productivity platform featuring co-working space booking and desk management. The platform simplifies reservations and desk allocation through an intuitive digital dashboard.",
       highlights: [
-        "Real-time crowd monitoring",
-        "Spatial density visualization",
-        "Computer vision analytics",
-        "Intuitive safety dashboard",
-        "Automated high-density alerts"
+        "Collaborative workspace & productivity platform",
+        "Workspace booking interface",
+        "Desk management system",
+        "Desk availability visualization",
+        "User-friendly dashboard"
+      ],
+      role: "UI/UX Design and Web Development",
+      themeColor: "#3b82f6",
+      accentGradient: "from-blue-600 via-indigo-600 to-cyan-500",
+      accentBorder: "border-blue-500/30"
+    },
+    {
+      id: "mixora",
+      number: "03",
+      title: "MIXORA",
+      fullTitle: "MIXORA — Interactive Bubble Tea Customization Platform",
+      category: "Interactive Web Experience",
+      description:
+        "MIXORA is an interactive bubble tea customization platform that allows users to personalize their drinks through a creative and engaging digital experience. The project combines playful visual design with interactive customization functionality.",
+      highlights: [
+        "Interactive bubble tea customization",
+        "Personalized drink selection",
+        "AI Taste Matcher concept",
+        "Engaging user interface",
+        "Responsive web experience"
       ],
       role: "UI/UX Design and Frontend Development",
-      themeColor: "#8b5cf6",
-      accentGradient: "from-purple-600 via-indigo-600 to-cyan-400",
-      accentBorder: "border-purple-500/30"
+      liveUrl: "https://mixora-v01-coral.vercel.app/index.html",
+      themeColor: "#ec4899",
+      accentGradient: "from-pink-500 via-purple-600 to-rose-400",
+      accentBorder: "border-pink-500/30"
     },
     {
       id: "mindtwin-ai",
-      number: "03",
+      number: "04",
       title: "MINDTWIN AI",
       fullTitle: "MindTwin AI — AI-Powered Mood & Voice Check-In Assistant",
       category: "Artificial Intelligence / Mental Wellness",
@@ -269,7 +290,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "vision-hack",
-      number: "04",
+      number: "05",
       title: "VISION HACK",
       fullTitle: "Vision Hack — AI-Powered Real-Time Object Detection",
       category: "AI / Computer Vision",
@@ -287,49 +308,8 @@ export const PORTFOLIO_DATA = {
       accentBorder: "border-cyan-500/30"
     },
     {
-      id: "workhub",
-      number: "05",
-      title: "WORKHUB",
-      fullTitle: "WorkHub — Collaborative Workspace & Productivity Platform",
-      category: "Web Application / Booking System",
-      description:
-        "WorkHub is a collaborative workspace and productivity platform featuring co-working space booking and desk management. The platform simplifies reservations and desk allocation through an intuitive digital dashboard.",
-      highlights: [
-        "Collaborative workspace & productivity platform",
-        "Workspace booking interface",
-        "Desk management system",
-        "Desk availability visualization",
-        "User-friendly dashboard"
-      ],
-      role: "UI/UX Design and Web Development",
-      themeColor: "#3b82f6",
-      accentGradient: "from-blue-600 via-indigo-600 to-cyan-500",
-      accentBorder: "border-blue-500/30"
-    },
-    {
-      id: "mixora",
-      number: "06",
-      title: "MIXORA",
-      fullTitle: "MIXORA — Interactive Bubble Tea Customization Platform",
-      category: "Interactive Web Experience",
-      description:
-        "MIXORA is an interactive bubble tea customization platform that allows users to personalize their drinks through a creative and engaging digital experience. The project combines playful visual design with interactive customization functionality.",
-      highlights: [
-        "Interactive bubble tea customization",
-        "Personalized drink selection",
-        "AI Taste Matcher concept",
-        "Engaging user interface",
-        "Responsive web experience"
-      ],
-      role: "UI/UX Design and Frontend Development",
-      liveUrl: "https://mixora-v01-coral.vercel.app/index.html",
-      themeColor: "#ec4899",
-      accentGradient: "from-pink-500 via-purple-600 to-rose-400",
-      accentBorder: "border-pink-500/30"
-    },
-    {
       id: "study-mate-ai",
-      number: "07",
+      number: "06",
       title: "STUDY MATE AI",
       fullTitle: "Study Mate AI — Student Productivity & Learning Companion",
       category: "UI/UX Design / AI Education",

@@ -41,54 +41,6 @@ const ProjectCard: React.FC<{
             <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-amber-500/10 blur-xl pointer-events-none" />
           </div>
         );
-      case 'crowdsight':
-        return (
-          <div className="w-full h-full bg-gradient-to-br from-[#231245] via-[#160c2e] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-            <div className="flex justify-between items-center z-10">
-              <span className="font-mono text-[10px] text-[#D8B4FE] bg-[#BF5AFF]/20 px-2 py-0.5 rounded border border-[#BF5AFF]/30">
-                Real-Time Spatial CV
-              </span>
-              <span className="font-mono text-xs text-white/50">02</span>
-            </div>
-            <div className="z-10">
-              <div className="text-[10px] font-mono text-[#D8B4FE]/80 uppercase tracking-widest">Spatial Analytics &bull; CV</div>
-              <div className="font-display text-lg font-bold text-white mt-0.5">CrowdSight</div>
-            </div>
-            <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-[#BF5AFF]/20 blur-xl pointer-events-none" />
-          </div>
-        );
-      case 'mindtwin-ai':
-        return (
-          <div className="w-full h-full bg-gradient-to-br from-[#27103d] via-[#190a2a] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-            <div className="flex justify-between items-center z-10">
-              <span className="font-mono text-[10px] text-[#D8B4FE] bg-[#BF5AFF]/20 px-2 py-0.5 rounded border border-[#BF5AFF]/30">
-                Digital Twin Mental Health
-              </span>
-              <span className="font-mono text-xs text-white/50">03</span>
-            </div>
-            <div className="z-10">
-              <div className="text-[10px] font-mono text-[#D8B4FE]/80 uppercase tracking-widest">AI &bull; Mental Wellness</div>
-              <div className="font-display text-lg font-bold text-white mt-0.5">MindTwin AI</div>
-            </div>
-            <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-[#BF5AFF]/15 blur-xl pointer-events-none" />
-          </div>
-        );
-      case 'vision-hack':
-        return (
-          <div className="w-full h-full bg-gradient-to-br from-[#0c2b33] via-[#0b1f24] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-            <div className="flex justify-between items-center z-10">
-              <span className="font-mono text-[10px] text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded border border-cyan-500/30">
-                Object Detection CV
-              </span>
-              <span className="font-mono text-xs text-white/50">04</span>
-            </div>
-            <div className="z-10">
-              <div className="text-[10px] font-mono text-cyan-200/80 uppercase tracking-widest">Computer Vision &bull; AI</div>
-              <div className="font-display text-lg font-bold text-white mt-0.5">Vision Hack</div>
-            </div>
-            <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-cyan-500/10 blur-xl pointer-events-none" />
-          </div>
-        );
       case 'workhub':
         return (
           <div className="w-full h-full bg-gradient-to-br from-[#0c1f38] via-[#10192e] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
@@ -96,7 +48,7 @@ const ProjectCard: React.FC<{
               <span className="font-mono text-[10px] text-sky-300 bg-sky-500/20 px-2 py-0.5 rounded border border-sky-500/30">
                 Desk Reservation Engine
               </span>
-              <span className="font-mono text-xs text-white/50">05</span>
+              <span className="font-mono text-xs text-white/50">02</span>
             </div>
             <div className="z-10">
               <div className="text-[10px] font-mono text-sky-200/80 uppercase tracking-widest">Co-Working &bull; Web App</div>
@@ -112,13 +64,45 @@ const ProjectCard: React.FC<{
               <span className="font-mono text-[10px] text-pink-300 bg-pink-500/20 px-2 py-0.5 rounded border border-pink-500/30">
                 Bubble Tea Customizer
               </span>
-              <span className="font-mono text-xs text-white/50">06</span>
+              <span className="font-mono text-xs text-white/50">03</span>
             </div>
             <div className="z-10">
               <div className="text-[10px] font-mono text-pink-200/80 uppercase tracking-widest">AI Taste Matcher &bull; Interactive</div>
               <div className="font-display text-lg font-bold text-white mt-0.5">MIXORA</div>
             </div>
             <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-pink-500/15 blur-xl pointer-events-none" />
+          </div>
+        );
+      case 'mindtwin-ai':
+        return (
+          <div className="w-full h-full bg-gradient-to-br from-[#27103d] via-[#190a2a] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+            <div className="flex justify-between items-center z-10">
+              <span className="font-mono text-[10px] text-[#D8B4FE] bg-[#BF5AFF]/20 px-2 py-0.5 rounded border border-[#BF5AFF]/30">
+                Digital Twin Mental Health
+              </span>
+              <span className="font-mono text-xs text-white/50">04</span>
+            </div>
+            <div className="z-10">
+              <div className="text-[10px] font-mono text-[#D8B4FE]/80 uppercase tracking-widest">AI &bull; Mental Wellness</div>
+              <div className="font-display text-lg font-bold text-white mt-0.5">MindTwin AI</div>
+            </div>
+            <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-[#BF5AFF]/15 blur-xl pointer-events-none" />
+          </div>
+        );
+      case 'vision-hack':
+        return (
+          <div className="w-full h-full bg-gradient-to-br from-[#0c2b33] via-[#0b1f24] to-[#100B1B] p-5 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+            <div className="flex justify-between items-center z-10">
+              <span className="font-mono text-[10px] text-cyan-300 bg-cyan-500/20 px-2 py-0.5 rounded border border-cyan-500/30">
+                Object Detection CV
+              </span>
+              <span className="font-mono text-xs text-white/50">05</span>
+            </div>
+            <div className="z-10">
+              <div className="text-[10px] font-mono text-cyan-200/80 uppercase tracking-widest">Computer Vision &bull; AI</div>
+              <div className="font-display text-lg font-bold text-white mt-0.5">Vision Hack</div>
+            </div>
+            <div className="absolute -right-4 -bottom-4 w-32 h-32 rounded-full bg-cyan-500/10 blur-xl pointer-events-none" />
           </div>
         );
       case 'study-mate-ai':
@@ -129,7 +113,7 @@ const ProjectCard: React.FC<{
               <span className="font-mono text-[10px] text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-500/30">
                 Student Productivity UI
               </span>
-              <span className="font-mono text-xs text-white/50">07</span>
+              <span className="font-mono text-xs text-white/50">06</span>
             </div>
             <div className="z-10">
               <div className="text-[10px] font-mono text-emerald-200/80 uppercase tracking-widest">EdTech &bull; UI/UX Concept</div>
@@ -243,7 +227,7 @@ export const Projects: React.FC = () => {
             Selected Projects
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#B8AEC7] font-light max-w-2xl leading-relaxed">
-            Featured digital products spanning real-time crowd analytics, responsive web applications, interactive customization platforms, mental wellness AI, and computer vision.
+            Six distinct digital products spanning responsive web applications, interactive customization platforms, mental wellness AI, and computer vision.
           </p>
         </div>
 
