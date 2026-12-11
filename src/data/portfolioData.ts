@@ -36,6 +36,10 @@ export interface Certification {
   certificateImage?: string;
   achievementText?: string;
   verificationUrl?: string;
+  simulationType?: string;
+  status?: string;
+  description?: string;
+  skills?: string[];
 }
 
 export interface SkillCategory {
@@ -494,6 +498,36 @@ export const PORTFOLIO_DATA = {
       badge: "ScholarHat Certified",
       category: "Cloud & Web",
       certificateImage: "/certificates/git-github.png"
+    },
+    {
+      id: "deloitte-data-analytics",
+      number: "10",
+      title: "Deloitte Australia – Data Analytics Job Simulation",
+      issuer: "Forage",
+      simulationType: "Virtual Job Simulation",
+      dateOrDuration: "December 11, 2026",
+      status: "Completed",
+      score: "100% (10/10)",
+      badge: "Virtual Job Simulation",
+      isTopAchievement: true,
+      category: "AI & Data",
+      description:
+        "Successfully completed a virtual job simulation involving practical tasks in Data Analysis and Forensic Technology.",
+      achievements: [
+        "Analysed manufacturing telemetry data to identify factory downtime and machine breakdown patterns.",
+        "Created interactive data visualisations and dashboards using Tableau.",
+        "Used Microsoft Excel to classify equality scores and derive business insights.",
+        "Explored forensic technology concepts through practical business scenarios."
+      ],
+      skills: [
+        "Data Analysis",
+        "Data Visualization",
+        "Tableau",
+        "Microsoft Excel",
+        "Forensic Technology",
+        "Business Analysis"
+      ],
+      certificateImage: "/certificates/deloitte-data-analytics.jpg"
     },
   ] as Certification[],
 

@@ -46,12 +46,17 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
         {/* Top Badges */}
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="font-mono text-xs text-[#BF5AFF] uppercase tracking-wider">
-            Verified Credential &bull; 0{cert.number}
+            Verified Credential &bull; {cert.number}
           </span>
           {cert.isLatestFeatured && (
             <span className="text-[10px] font-mono text-[#D8B4FE] bg-[#BF5AFF]/20 px-2 py-0.5 rounded-full border border-[#BF5AFF]/40 shadow-[0_0_10px_rgba(191,90,255,0.4)] flex items-center gap-1">
               <Sparkles size={11} className="text-[#BF5AFF]" />
               Latest Featured Certification
+            </span>
+          )}
+          {cert.status && (
+            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">
+              {cert.status}
             </span>
           )}
           {cert.badge && (
@@ -67,6 +72,12 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
         <p className="text-sm text-[#B8AEC7] font-light">
           {cert.issuer}
         </p>
+
+        {cert.description && (
+          <p className="text-xs sm:text-sm text-[#E0DEEC]/90 font-light leading-relaxed mt-3">
+            {cert.description}
+          </p>
+        )}
 
         {(cert.dateOrDuration || cert.professor || cert.rollNo) && (
           <div className="text-xs font-mono text-[#8B9CFF] mt-2 space-y-1">
@@ -132,6 +143,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
         {/* Detailed Points */}
         {cert.achievements && (
           <div className="my-5 space-y-2">
+            {cert.simulationType && (
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#B8AEC7] block mb-1">
+                Tasks Completed
+              </span>
+            )}
             {cert.achievements.map((item, idx) => (
               <div
                 key={idx}
@@ -141,6 +157,25 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
                 <span>{item}</span>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Skills if available */}
+        {cert.skills && cert.skills.length > 0 && (
+          <div className="mb-5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#B8AEC7] block mb-2">
+              Skills Applied
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {cert.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#BF5AFF]/15 border border-[#BF5AFF]/30 text-[#D8B4FE]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
         )}
 
@@ -179,7 +214,13 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
         <div className="pt-4 border-t border-purple-900/20 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400">
             <ShieldCheck size={14} />
-            <span>Authenticated Credential &bull; Ministry of Education</span>
+            <span>
+              {cert.issuer.includes('NPTEL')
+                ? 'Authenticated Credential • Ministry of Education'
+                : cert.simulationType
+                  ? `Verified ${cert.simulationType}`
+                  : 'Authenticated Credential'}
+            </span>
           </div>
 
           <button
